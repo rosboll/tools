@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# yubikey-wipe.sh — reset every application on a YubiKey.
+# Run with ONE YubiKey plugged in at a time.
+
+set +e  # keep going if an application isn't present on this model
+
+echo "==> YubiKey info before wipe:"
+ykman info
+echo
+
+echo "==> OATH (TOTP/HOTP)..."
+ykman oath reset -f
+
+echo "==> PIV (smart card / certificates)..."
+ykman piv reset -f
+
+echo "==> OpenPGP..."
+ykman openpgp reset -f
+
+echo "==> OTP slot 1 (short touch) — also wipes HMAC-SHA1 / static password if set there..."
+ykman otp delete 1 -f
+echo "==> OTP slot 2 (long touch)..."
+ykman otp delete 2 -f
+
+echo
+echo "==> FIDO reset needs the key freshly plugged in (~5s window) and a touch."
+echo "    UNPLUG the YubiKey now, then plug it back in."
+read -rp "Press Enter immediately after replugging, then touch when it blinks..."
+ykman fido reset
+
+echo
+echo "==> After-wipe state:"
+ykman info
+ykman oath accounts list 2>/dev/null
+ykman piv info 2>/dev/null
