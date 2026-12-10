@@ -8,7 +8,7 @@ import string
 import sys
 
 host=str(sys.argv[1])
-#host="http://www.sec542.org/"
+#host="http://www.example.com/"
 print("Guessing directories on: " + host + "...")
 
 for c1 in string.ascii_lowercase:

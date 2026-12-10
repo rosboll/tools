@@ -1,11 +1,11 @@
 #!/bin/bash  
   
 # Use:
-# brute domain.com thedc.domain.com users.txt passfile limit delay 
+# brute example.com dc.example.com users.txt passfile limit delay 
 # Like this:
-# brute domain.com thedc.domain.com users.txt passfile 8 31 | tee -a spray.out  
+# brute example.com dc.example.com users.txt passfile 8 31 | tee -a spray.out  
 # template:
-# kerbrute passwordspray -d domain.com --dc thedc users.txt 'Password2022!' | tee -a spray.out
+# kerbrute passwordspray -d example.com --dc dc users.txt 'Password2022!' | tee -a spray.out
 # Make sure to have kerbrute in the path.
 
 domain=$1  
